@@ -1,0 +1,27 @@
+{
+  "name": "epub-page-overlay",
+  "displayName": "书页阅读器",
+  "description": "在 VS Code 中阅读图片型 EPUB、PDF、CBZ 和 TXT，页面跟随编辑器主题。",
+  "publisher": "local-reader",
+  "version": "0.2.0",
+  "license": "MIT",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Other"],
+  "main": "./extension.js",
+  "activationEvents": ["onCustomEditor:epubPageOverlay.reader"],
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "epubPageOverlay.reader",
+        "displayName": "书页阅读器",
+        "selector": [
+          { "filenamePattern": "*.epub" },
+          { "filenamePattern": "*.pdf" },
+          { "filenamePattern": "*.cbz" },
+          { "filenamePattern": "*.txt" }
+        ],
+        "priority": "option"
+      }
+    ]
+  }
+}

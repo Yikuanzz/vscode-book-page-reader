@@ -108,7 +108,7 @@ function activate(context) {
 <header class="toolbar">
   <div class="page-controls" aria-label="翻页">
     <button id="prev" title="上一页（←）" aria-label="上一页" disabled>‹</button>
-    <label class="position">第 <input id="page" type="number" min="1" value="1" aria-label="页码" disabled> / <span id="count">—</span> 页</label>
+    <label class="position"><span class="page-prefix">第</span><input id="page" type="text" inputmode="numeric" pattern="[0-9]*" value="1" aria-label="页码" disabled><span class="page-total">/ <span id="count">—</span> 页</span></label>
     <button id="next" title="下一页（→）" aria-label="下一页" disabled>›</button>
   </div>
   <div class="appearance">

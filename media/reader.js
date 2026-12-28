@@ -159,11 +159,15 @@ function showText(lines, offset) {
 previous.addEventListener('click', () => openPage(page - 1));
 next.addEventListener('click', () => openPage(page + 1));
 pageInput.addEventListener('change', () => {
-  openPage(pageInput.valueAsNumber - 1);
+  const value = pageInput.value.trim();
+  if (/^\d+$/.test(value)) openPage(Number(value) - 1);
   pageInput.value = page + 1;
 });
 pageInput.addEventListener('keydown', event => {
-  if (event.key === 'Enter') pageInput.blur();
+  if (event.key === 'Enter') {
+    event.preventDefault();
+    pageInput.blur();
+  }
 });
 zoom.addEventListener('change', () => {
   applyAppearance(true);
